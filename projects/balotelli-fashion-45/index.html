@@ -28,8 +28,8 @@
     --script:'Great Vibes','Brush Script MT',cursive;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{width:1440px;height:1080px;overflow:hidden;background:#111}
-  #film{position:relative;width:1440px;height:1080px;background:var(--paper);overflow:hidden;font-family:var(--oswald)}
+  html,body{width:100vw;height:100vh;overflow:hidden;background:#111;display:flex;align-items:center;justify-content:center}
+  #film{position:relative;width:1440px;height:1080px;background:var(--paper);overflow:hidden;font-family:var(--oswald);transform-origin:center center;flex:0 0 auto}
   .clip{position:absolute;inset:0;overflow:hidden}
   .zoom{position:absolute;inset:0;will-change:transform}
 
@@ -193,6 +193,9 @@
   #previewbar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:none;gap:10px;align-items:center;background:rgba(13,13,13,.85);color:#fff;padding:10px 16px;border-radius:999px;font:600 15px var(--oswald)}
   #previewbar button{background:var(--red-bright);color:#fff;border:0;border-radius:999px;padding:8px 20px;font:700 15px var(--oswald);cursor:pointer}
   body.standalone #previewbar{display:flex}
+  /* standalone preview: only the active scene is visible (Studio runtime does this inside its iframe) */
+  body.standalone .clip{visibility:hidden}
+  body.standalone .clip.active{visibility:visible;z-index:2}
 </style>
 </head>
 <body>
@@ -379,6 +382,16 @@
   tl.fromTo('#s8 .figure', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power2.out' }, 7.2);
   tl.to('#s9 .band img', { scale: 1.08, duration: 0.9, ease: 'none' }, 8.6);
 
+  // Fit the 1440x1080 stage into whatever viewport/iframe it lands in
+  // (Studio renders at exactly 1440x1080, so the scale is 1 there).
+  const film = document.getElementById('film');
+  function fit() {
+    const s = Math.min(window.innerWidth / 1440, window.innerHeight / 1080);
+    film.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
   window.__timelines = window.__timelines || {};
   window.__timelines['balotelli-fashion-45'] = tl;
 
@@ -386,6 +399,28 @@
   // directly (top-level window). Inside Studio's iframe the runtime seeks.
   if (window.top === window) {
     document.body.classList.add('standalone');
+    // Show only the scene active at tl.time() — this replaces the
+    // clip-visibility handling the HyperFrames runtime provides in Studio.
+    const clips = [...document.querySelectorAll('section.clip[data-start]')].map(el => {
+      const start = parseFloat(el.dataset.start);
+      const end = start + parseFloat(el.dataset.duration);
+      return { el, start, end };
+    });
+    const last = clips[clips.length - 1];
+    function syncClips() {
+      const t = tl.time();
+      let any = false;
+      for (const c of clips) {
+        let on = t >= c.start && t < c.end;
+        if (t >= 9.5 && c === last) on = true; // hold final scene
+        c.el.classList.toggle('active', on);
+        any = any || on;
+      }
+      if (!any && t < 0.05) clips[0].el.classList.add('active');
+    }
+    gsap.ticker.add(syncClips);
+    syncClips();
+    tl.eventCallback('onComplete', syncClips);
     tl.play(0);
     document.getElementById('playbtn').addEventListener('click', () => tl.restart());
   }

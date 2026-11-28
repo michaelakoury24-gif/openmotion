@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mario Balotelli #45 — FASHION (Bellingham edit remake)</title>
+<!--
+  Mario Balotelli #45 — FASHION
+  Frame-for-frame remake of the Bellingham "FASHION" mograph edit
+  (reference: ssstik.io_1795267779536.mp4, 1440x1080, active cut 0–9.3s).
+  Every scene below maps 1:1 to the Bellingham original; only the player,
+  number (5 → 45), name and photos changed. See MOTION.md for the shot list.
+
+  Open in OpenMotion Studio to edit text/photos/timing, or open this file
+  directly in a browser for a standalone preview (press play).
+  Add your own music: drop a track at assets/track.m4a and uncomment the
+  <audio> clip at the bottom of <main>. The reference song is
+  "Fashion" by Britney Manson — add it in TikTok/CapCut when posting.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<script src="assets/gsap.min.js"></script>
+<style>
+  :root{
+    --paper:#E9E7E0; --ink:#0D0D0D; --white:#F5F3EF;
+    --red:#5C0A0A; --red-deep:#3A0505; --red-bright:#C8102E; --red-mid:#8A1A1A;
+    --anton:'Anton',Impact,'Arial Narrow Bold','Helvetica Neue',sans-serif;
+    --oswald:'Oswald','Arial Narrow','Helvetica Neue',sans-serif;
+    --script:'Great Vibes','Brush Script MT',cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1440px;height:1080px;overflow:hidden;background:#111}
+  #film{position:relative;width:1440px;height:1080px;background:var(--paper);overflow:hidden;font-family:var(--oswald)}
+  .clip{position:absolute;inset:0;overflow:hidden}
+  .zoom{position:absolute;inset:0;will-change:transform}
+
+  /* scratched off-white paper (matches Bellingham background) */
+  .paper{background:var(--paper)}
+  .paper::before{content:"";position:absolute;inset:0;opacity:.55;pointer-events:none;
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='320' height='320' filter='url(%23n)' opacity='0.30'/></svg>"),
+      repeating-linear-gradient(23deg,transparent 0 137px,rgba(20,20,20,.05) 137px 138px,transparent 138px 291px),
+      repeating-linear-gradient(-41deg,transparent 0 211px,rgba(20,20,20,.04) 211px 212px,transparent 212px 397px),
+      repeating-linear-gradient(78deg,transparent 0 173px,rgba(20,20,20,.035) 173px 174px,transparent 174px 331px);}
+  .bw{filter:grayscale(1) contrast(1.14) brightness(1.03)}
+  .multiply{mix-blend-mode:multiply}
+  .anton{font-family:var(--anton);text-transform:uppercase;line-height:.92}
+  .script{font-family:var(--script)}
+  .starburst{position:absolute;background:var(--red);clip-path:polygon(50% 0%,61% 12%,75% 4%,79% 19%,93% 15%,91% 31%,100% 38%,92% 50%,100% 62%,91% 69%,93% 85%,79% 81%,75% 96%,61% 88%,50% 100%,39% 88%,25% 96%,21% 81%,7% 85%,9% 69%,0% 62%,8% 50%,0% 38%,9% 31%,7% 15%,21% 19%,25% 4%,39% 12%)}
+  .swatches{display:flex;gap:6px}
+  .swatches i{width:26px;height:26px;display:block}
+  .advisory{border:2px solid #111;padding:4px 6px;font:700 11px/1.15 var(--oswald);text-align:center;background:var(--white);color:#111}
+  .advisory b{display:block;font-size:13px}
+  .dotline{position:absolute;height:1px;background:rgba(13,13,13,.55)}
+  .dot{position:absolute;width:11px;height:11px;border-radius:50%;background:#111}
+  .pill{border-radius:999px;overflow:hidden;background:#B9B6AE}
+  .rail-red{background:var(--red);color:var(--white)}
+  .barcode{width:150px;height:34px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 5px,#111 5px 6px,transparent 6px 10px,#111 10px 13px,transparent 13px 15px)}
+
+  /* ---------- S1 intro ---------- */
+  #s1{background:#2A0303}
+  #s1 .card{position:absolute;left:270px;top:220px;width:900px;height:640px;background:var(--paper)}
+  #s1 .num{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);font:400 420px/1 var(--anton);color:var(--ink)}
+  #s1 .star{left:120px;top:420px;width:90px;height:90px;background:var(--red-bright)}
+  #s1 .label{position:absolute;left:120px;top:120px;color:var(--white);font:700 22px var(--oswald);letter-spacing:3px}
+
+  /* ---------- S2 MAKE IT hero ---------- */
+  #s2 .banner{position:absolute;left:0;top:0;width:1440px;height:270px;background:var(--red)}
+  #s2 .makeit{position:absolute;left:50%;top:52px;transform:translateX(-50%);background:#111;padding:6px 34px 14px;border-radius:8px;color:var(--white);font:400 190px/1 var(--anton);letter-spacing:2px}
+  #s2 .hero{position:absolute;left:460px;top:330px;width:520px;height:660px;object-fit:cover;object-position:center 18%;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+  #s2 .cardL{position:absolute;left:150px;top:360px;width:210px}
+  #s2 .cardL img{width:210px;height:300px;object-fit:cover;object-position:center 15%}
+  #s2 .cardR{position:absolute;right:330px;top:360px;width:190px}
+  #s2 .cardR img{width:190px;height:240px;object-fit:cover;object-position:center 20%}
+  #s2 .cardB{position:absolute;left:330px;bottom:-30px;width:180px}
+  #s2 .cardB img{width:180px;height:220px;object-fit:cover;object-position:center 10%}
+  #s2 .cardcap{font:700 15px var(--oswald);letter-spacing:1px;margin-top:6px}
+  #s2 .cardcap small{display:block;font-weight:400;font-size:11px;letter-spacing:0}
+  #s2 .num45{position:absolute;right:90px;top:430px;display:flex;align-items:flex-start;gap:14px;color:var(--ink)}
+  #s2 .num45 .n{font:400 300px/0.85 var(--anton)}
+  #s2 .num45 .name{writing-mode:vertical-rl;font:700 64px/1 var(--anton);letter-spacing:2px}
+  #s2 .star1{left:60px;top:520px;width:110px;height:110px}
+  #s2 .star2{right:70px;bottom:90px;width:150px;height:150px}
+  #s2 .creditTL{position:absolute;left:36px;top:26px;font:700 20px/1.25 var(--oswald)}
+  #s2 .creditTL small{display:block;font-weight:400;font-size:15px}
+  #s2 .advisory{position:absolute;right:36px;top:26px}
+  #s2 .swatches{position:absolute;left:36px;bottom:36px}
+  #s2 .creditBR{position:absolute;right:36px;bottom:30px;text-align:right;font:700 17px/1.3 var(--oswald)}
+
+  /* ---------- S3 THE TO MAKE IT ---------- */
+  #s3 .filmstrip{position:absolute;left:0;top:0;width:90px;height:1080px;background:var(--red);
+    background-image:repeating-linear-gradient(180deg,transparent 0 34px,rgba(245,243,239,.85) 34px 52px,transparent 52px 86px);background-size:44px 86px;background-repeat:repeat-y;background-position:center}
+  #s3 .the{position:absolute;left:220px;top:150px;font:400 300px/0.9 var(--anton);color:var(--ink)}
+  #s3 .to{position:absolute;left:230px;top:470px;font:400 190px/0.9 var(--anton);color:var(--ink)}
+  #s3 .scriptline{position:absolute;left:640px;top:300px;font-size:110px;color:var(--ink);transform:rotate(-4deg)}
+  #s3 .banner{position:absolute;left:90px;bottom:0;width:1350px;height:300px;background:var(--red)}
+  #s3 .makeit2{position:absolute;left:50%;top:40px;transform:translateX(-50%);color:var(--white);font:400 210px/1 var(--anton)}
+  #s3 .phL{position:absolute;left:150px;top:180px;width:170px;height:430px;object-fit:cover;object-position:center 10%}
+  #s3 .phR{position:absolute;right:180px;bottom:40px;width:200px;height:250px;object-fit:cover;object-position:center 15%}
+
+  /* ---------- S4 FASHION vertical ---------- */
+  #s4 .grid{position:absolute;inset:0;background-image:linear-gradient(90deg,transparent 0 359px,rgba(13,13,13,.35) 359px 361px,transparent 361px 719px,rgba(13,13,13,.35) 719px 721px,transparent 721px 1079px,rgba(13,13,13,.35) 1079px 1081px,transparent 1081px),linear-gradient(0deg,transparent 0 269px,rgba(13,13,13,.35) 269px 271px,transparent 271px 539px,rgba(13,13,13,.35) 539px 541px,transparent 541px 809px,rgba(13,13,13,.35) 809px 811px,transparent 811px)}
+  #s4 .mega{position:absolute;left:50%;top:60px;transform:translateX(-50%) scaleY(1.45);transform-origin:top center;font:400 430px/0.95 var(--anton);color:var(--ink);letter-spacing:-6px}
+  #s4 .arrow{position:absolute;left:330px;top:90px;width:190px;height:190px;border-radius:50%;background:var(--red-bright);color:#111;font:400 130px/190px var(--anton);text-align:center}
+  #s4 .rail{position:absolute;left:0;top:0;width:110px;height:1080px;background:var(--red);color:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:space-around;font:400 64px var(--anton);padding:20px 0}
+  #s4 .fig{position:absolute;object-fit:cover}
+  #s4 .f1{left:560px;top:150px;width:90px;height:150px;object-position:center 5%}
+  #s4 .f2{left:1080px;top:330px;width:100px;height:170px;object-position:center 10%}
+  #s4 .f3{left:800px;top:640px;width:110px;height:180px;object-position:center 20%}
+  #s4 .f4{left:1240px;top:430px;width:120px;height:300px;object-position:center 15%}
+  #s4 .bottombar{position:absolute;left:110px;bottom:0;width:1330px;height:120px;background:var(--red);color:var(--white);padding:18px 30px;font:600 19px/1.5 var(--oswald)}
+  #s4 .bottombar b{font-weight:700}
+  #s4 .tiny{position:absolute;left:30px;bottom:140px;font:400 11px/1.5 var(--oswald);max-width:520px;color:rgba(13,13,13,.75)}
+
+  /* ---------- S5 FASHION x3 list ---------- */
+  #s5 .barT{position:absolute;left:0;top:0;width:1440px;height:44px;background:var(--red)}
+  #s5 .barB{position:absolute;left:0;bottom:0;width:1440px;height:44px;background:var(--red)}
+  #s5 .row{position:absolute;left:60px;width:1320px;height:300px;border-bottom:3px solid #111;display:flex;align-items:center;justify-content:space-between}
+  #s5 .row .word{font:400 250px/1 var(--anton);color:var(--ink)}
+  #s5 .row .pill{width:560px;height:210px;display:flex;align-items:center;gap:18px;padding:0 26px}
+  #s5 .row .no{font:400 110px/1 var(--anton);color:var(--ink)}
+  #s5 .row .cap{font:700 16px/1.3 var(--oswald);color:var(--ink);width:120px}
+  #s5 .row .pill img{flex:1;height:210px;object-fit:cover}
+  #s5 .r1{top:90px}#s5 .r2{top:390px}#s5 .r3{top:690px}
+
+  /* ---------- S6 stats card ---------- */
+  #s6 .topword{position:absolute;left:50%;top:10px;transform:translateX(-50%);font:400 150px/1 var(--anton);color:var(--ink);z-index:3}
+  #s6 .card{position:absolute;left:170px;top:170px;width:1100px;height:720px;background:linear-gradient(135deg,#4A0808,#2A0303);border-radius:36px;overflow:hidden}
+  #s6 .cardname{position:absolute;right:30px;top:20px;font:400 150px/0.9 var(--anton);color:var(--red-mid);text-align:right}
+  #s6 .redbox{position:absolute;left:36px;top:36px;width:420px;height:300px;background:#000;overflow:hidden;border-radius:18px}
+  #s6 .redbox img{width:100%;height:100%;object-fit:cover;object-position:center 25%;filter:grayscale(1) contrast(1.2) brightness(.9)}
+  #s6 .redbox::after{content:"";position:absolute;inset:0;background:rgba(200,16,46,.35);mix-blend-mode:screen}
+  #s6 .stats{position:absolute;left:36px;top:360px;width:560px;border:2px solid rgba(245,243,239,.85);border-radius:18px;padding:16px 22px;color:var(--white)}
+  #s6 .stats h3{font:700 34px var(--oswald);margin-bottom:8px}
+  #s6 .stats .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px 30px;font:600 19px/1.45 var(--oswald)}
+  #s6 .stats .grid2 b{display:block;font:400 30px var(--anton)}
+  #s6 .bio{position:absolute;left:36px;bottom:24px;width:560px;border:2px solid rgba(245,243,239,.85);border-radius:18px;padding:12px 20px;color:var(--white);font:400 15px/1.5 var(--oswald)}
+  #s6 .bio b{font:700 22px var(--oswald)}
+  #s6 .burst{position:absolute;left:520px;top:430px;width:300px;height:240px;background:var(--red);display:flex;align-items:center;justify-content:center;color:var(--white);font:400 64px var(--anton);z-index:2}
+  #s6 .figure{position:absolute;right:60px;bottom:0;width:330px;height:640px;object-fit:cover;object-position:center 8%}
+  #s6 .footer{position:absolute;left:0;bottom:14px;width:1440px;text-align:center;font:700 20px/1.35 var(--oswald);color:var(--ink)}
+  #s6 .side{position:absolute;top:120px;font:400 15px var(--oswald);color:rgba(13,13,13,.7)}
+
+  /* ---------- S7 ADDICTED ---------- */
+  #s7{border:26px solid var(--red)}
+  #s7 .im{position:absolute;right:180px;top:40px;font:400 220px/1 var(--anton);color:var(--ink)}
+  #s7 .addicted{position:absolute;left:40px;top:300px;font:400 330px/0.95 var(--anton);color:var(--ink);letter-spacing:-4px}
+  #s7 .figure{position:absolute;left:560px;top:180px;width:340px;height:760px;object-fit:cover;object-position:center 5%}
+  #s7 .tag{position:absolute;left:0;top:380px;background:var(--red);color:var(--white);padding:14px 18px;font:400 54px/1 var(--anton);writing-mode:vertical-rl}
+  #s7 .tomypill{position:absolute;right:120px;bottom:120px;width:560px;height:230px;background:#111;border-radius:26px;overflow:hidden;display:flex;align-items:center}
+  #s7 .tomypill img{flex:1;height:230px;object-fit:cover;object-position:center 15%}
+  #s7 .tomypill .t{color:var(--white);font:400 90px var(--anton);padding:0 26px}
+  #s7 .swoosh{position:absolute;left:520px;top:240px;width:340px;height:340px}
+  #s7 .credit{position:absolute;right:120px;bottom:60px;background:var(--red);color:var(--white);font:700 26px var(--oswald);padding:8px 16px}
+
+  /* ---------- S8 seated FASHION x3 ---------- */
+  #s8{border:26px solid var(--red)}
+  #s8 .stack{position:absolute;left:140px;top:200px;font:400 230px/1.02 var(--anton)}
+  #s8 .stack .a{color:var(--ink)} #s8 .stack .b{color:var(--red)} #s8 .stack .c{color:var(--ink)}
+  #s8 .gridlines{position:absolute;left:110px;top:170px;width:900px;height:720px;background-image:linear-gradient(0deg,transparent 0 229px,rgba(13,13,13,.5) 229px 231px,transparent 231px 459px,rgba(13,13,13,.5) 459px 461px,transparent 461px),linear-gradient(90deg,transparent 0 449px,rgba(13,13,13,.5) 449px 451px,transparent 451px)}
+  #s8 .figure{position:absolute;left:430px;top:230px;width:420px;height:640px;object-fit:cover;object-position:center 30%}
+  #s8 .label{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:var(--red);color:var(--white);text-align:center;padding:8px 22px;font:400 44px/1 var(--anton)}
+  #s8 .label small{display:block;font:600 15px var(--oswald);letter-spacing:2px}
+  #s8 .rail{position:absolute;right:0;top:0;width:300px;height:1080px;background:var(--red);color:var(--white);padding:26px 22px}
+  #s8 .rail .n45{font:400 150px/1 var(--anton)}
+  #s8 .rail .vname{writing-mode:vertical-rl;font:700 30px var(--anton);letter-spacing:2px;position:absolute;right:18px;top:30px}
+  #s8 .rail img{width:100%;height:220px;object-fit:cover;margin-top:16px}
+  #s8 .rail .vword{writing-mode:vertical-rl;font:400 130px/1 var(--anton);position:absolute;left:8px;bottom:20px}
+  #s8 .rail .made{position:absolute;right:22px;bottom:24px;text-align:right;font:700 30px/1.1 var(--anton)}
+
+  /* ---------- S9 outro triptych ---------- */
+  #s9{background:#0A0A0A;border:26px solid var(--red);color:var(--white)}
+  #s9 .band{position:absolute;left:0;width:1440px;height:340px;overflow:hidden}
+  #s9 .band img{width:100%;height:100%;object-fit:cover}
+  #s9 .b1{top:0}#s9 .b1 img{object-position:center 20%}
+  #s9 .b2{top:340px}#s9 .b2 img{object-position:center 35%}
+  #s9 .b3{top:680px}#s9 .b3 img{object-position:center 60%}
+  #s9 .band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.55),transparent 40%,transparent 60%,rgba(10,10,10,.55))}
+  #s9 .serif{font-family:Georgia,'Times New Roman',serif;letter-spacing:6px;color:var(--red-mid)}
+  #s9 .d1{position:absolute;left:420px;top:36px;font-size:26px}
+  #s9 .d2{position:absolute;left:880px;top:36px;font-size:26px}
+  #s9 .n45{position:absolute;right:60px;top:30px;font:400 64px var(--anton)}
+  #s9 .clubs{position:absolute;right:60px;top:110px;text-align:right;font:600 19px/1.5 var(--oswald)}
+  #s9 .madeby{position:absolute;left:70px;top:430px;font:400 90px/0.95 var(--anton)}
+  #s9 .madeby .r{color:var(--red-mid)}
+  #s9 .words{position:absolute;left:70px;top:430px;font:600 17px/1.6 var(--oswald)}
+  #s9 .fashionout{position:absolute;left:50px;bottom:40px;font:400 170px/1 var(--anton);color:var(--red);opacity:.9}
+  #s9 .scriptname{position:absolute;left:430px;bottom:120px;font-size:64px}
+  #s9 .foot{position:absolute;right:60px;bottom:90px;text-align:right;font:600 22px/1.6 var(--oswald);letter-spacing:4px}
+  #s9 .barcode{position:absolute;right:60px;bottom:36px;background-color:var(--white)}
+  #s9 .plus{position:absolute;font:400 40px var(--oswald);color:rgba(245,243,239,.7)}
+
+  /* standalone preview chrome (hidden inside Studio iframe) */
+  #previewbar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:none;gap:10px;align-items:center;background:rgba(13,13,13,.85);color:#fff;padding:10px 16px;border-radius:999px;font:600 15px var(--oswald)}
+  #previewbar button{background:var(--red-bright);color:#fff;border:0;border-radius:999px;padding:8px 20px;font:700 15px var(--oswald);cursor:pointer}
+  body.standalone #previewbar{display:flex}
+</style>
+</head>
+<body>
+<main id="film" data-composition-id="balotelli-fashion-45" data-start="0" data-width="1440" data-height="1080" data-fps="30" data-duration="9.5">
+
+  <!-- S1 · 0.0–0.8 · Intro card + 45 (Bellingham 0.0s) -->
+  <section class="clip" id="s1" data-start="0" data-duration="0.9" data-track-index="0">
+    <div class="zoom">
+      <div class="card paper"></div>
+      <div class="label">MARIO BALOTELLI</div>
+      <div class="starburst star"></div>
+      <div class="num">45</div>
+    </div>
+  </section>
+
+  <!-- S2 · 0.8–2.2 · MAKE IT hero (Bellingham 1.0s) -->
+  <section class="clip paper" id="s2" data-start="0.8" data-duration="1.5" data-track-index="1">
+    <div class="zoom">
+      <div class="banner"></div>
+      <div class="makeit">MAKE IT</div>
+      <div class="creditTL">EDITED BY OPENMOTION<small>TRACK 01 FASHION.</small></div>
+      <div class="advisory"><b>PARENTAL</b>ADVISORY<br>EXPLICIT CONTENT</div>
+      <img class="hero bw" src="assets/balotelli-03.jpg" alt="Mario Balotelli portrait">
+      <div class="cardL"><img class="bw" src="assets/balotelli-01.jpg" alt="Balotelli street style"><div class="cardcap">BALOTELLI<small>Why Always Me</small></div></div>
+      <div class="cardR"><img class="bw" src="assets/balotelli-05.jpg" alt="Balotelli white hoodie"><div class="cardcap">MARIO<small>Number 45</small></div></div>
+      <div class="cardB"><img class="bw" src="assets/balotelli-06.jpg" alt="Balotelli white tee"><div class="cardcap">FASHION<small>Monogram Leather</small></div></div>
+      <div class="num45"><span class="n">45</span><span class="name">BALOTELLI</span></div>
+      <div class="starburst star1"></div><div class="starburst star2"></div>
+      <div class="swatches"><i style="background:#8A8A8A"></i><i style="background:#111"></i><i style="background:#5C0A0A"></i></div>
+      <div class="creditBR">FASHION BY BRITNEY MANSON<br>© 2025–2026 OPENMOTION. All Rights Reserved.</div>
+    </div>
+  </section>
+
+  <!-- S3 · 2.2–2.8 · THE TO MAKE IT (Bellingham 2.0s) -->
+  <section class="clip paper" id="s3" data-start="2.2" data-duration="0.7" data-track-index="2">
+    <div class="zoom">
+      <div class="filmstrip"></div>
+      <div class="the">THE</div><div class="to">TO</div>
+      <div class="scriptline script">Why Always Me</div>
+      <img class="phL bw" src="assets/balotelli-04.jpg" alt="Balotelli runway look">
+      <div class="banner"><div class="makeit2">MAKE IT</div></div>
+      <img class="phR bw" src="assets/balotelli-01.jpg" alt="Balotelli sitting">
+    </div>
+  </section>
+
+  <!-- S4 · 2.8–3.4 · FASHION vertical mega type (Bellingham 2.5s) -->
+  <section class="clip paper" id="s4" data-start="2.8" data-duration="0.7" data-track-index="3">
+    <div class="zoom">
+      <div class="grid"></div>
+      <div class="rail"><span>F</span><span>A</span><span>S</span><span>H</span><span>I</span><span>O</span><span>N</span></div>
+      <div class="arrow">↘</div>
+      <div class="mega">FASHION</div>
+      <img class="fig f1 bw multiply" src="assets/balotelli-07.jpg" alt="Balotelli flat cap look">
+      <img class="fig f2 bw multiply" src="assets/balotelli-04.jpg" alt="Balotelli runway look">
+      <img class="fig f3 bw multiply" src="assets/balotelli-02.jpg" alt="Balotelli tracksuit">
+      <img class="fig f4 bw" src="assets/balotelli-06.jpg" alt="Balotelli white tee">
+      <div class="tiny">TRACK: FASHION — ALBUM: HOT COUTURE. BRITNEY MANSON'S "FASHION" EXPLORES HIGH-FASHION OBSESSION AND THE GLAMOROUS, HIGH-ENERGY WORLD OF THE RUNWAY, BLENDING PULSATING TECHNO BEATS WITH A CELEBRATION OF HAUTE COUTURE.</div>
+      <div class="bottombar"><b>TRACK:</b> FASHION &nbsp;&nbsp; <b>RELEASED:</b> 2023<br><b>ALBUM:</b> HOT COUTURE &nbsp;&nbsp; <b>WRITTEN BY:</b> BRITNEY MANSON</div>
+    </div>
+  </section>
+
+  <!-- S5 · 3.4–4.2 · FASHION ×3 list (Bellingham 3.0s) -->
+  <section class="clip paper" id="s5" data-start="3.4" data-duration="0.9" data-track-index="4">
+    <div class="zoom">
+      <div class="barT"></div><div class="barB"></div>
+      <div class="row r1"><div class="word">FASHION</div><div class="pill"><div class="no">01</div><div class="cap">FASHION<br>BRITNEY<br>MANSON</div><img class="bw" src="assets/balotelli-04.jpg" alt="Patchwork jacket detail"></div></div>
+      <div class="row r2"><div class="word">FASHION</div><div class="pill"><div class="no">02</div><div class="cap">EDITED<br>BY<br>OPENMOTION</div><img class="bw" src="assets/balotelli-01.jpg" alt="Cap and shades detail"></div></div>
+      <div class="row r3"><div class="word">FASHION</div><div class="pill"><div class="no">03</div><div class="cap">TRACK<br>ON<br>HOT COUTURE.</div><img class="bw" src="assets/balotelli-02.jpg" alt="Balotelli smiling"></div></div>
+    </div>
+  </section>
+
+  <!-- S6 · 4.2–5.4 · Stats card (Bellingham 4.5s) -->
+  <section class="clip paper" id="s6" data-start="4.2" data-duration="1.3" data-track-index="5">
+    <div class="zoom">
+      <div class="side" style="left:36px">OPENMOTION</div>
+      <div class="side" style="right:36px">FASHION</div>
+      <div class="topword">FASHION</div>
+      <div class="card">
+        <div class="cardname">BALOTELLI</div>
+        <div class="redbox"><img src="assets/balotelli-04.jpg" alt="Balotelli runway red light"></div>
+        <div class="stats">
+          <h3>2011–12 SEASON</h3>
+          <div class="grid2">
+            <span>League Appearances<b>23</b></span>
+            <span>Premier League Goals<b>13</b></span>
+            <span>Italy Caps<b>36</b></span>
+            <span>Italy Goals<b>14</b></span>
+          </div>
+        </div>
+        <div class="bio"><b>MARIO BALOTELLI</b><br>Mario Balotelli (born 12 August 1990) is an Italian professional footballer who went from Inter Milan’s treble winners to Manchester City’s 2011–12 Premier League title, always wearing number 45. With Italy he was part of the Euro 2012 runners-up side.</div>
+        <div class="burst starburst">FASHION</div>
+        <img class="figure bw" src="assets/balotelli-04.jpg" alt="Balotelli runway full look">
+      </div>
+      <div class="footer">FASHION. SONG HOT COUTURE. ALBUM BRITNEY MANSON PERFORMED BY OPENMOTION EDITED &amp; DESIGNED BY<br>2023. YEAR PUBLISHED AUGUST MONTH OF<br>NO AI USE YOUR BRAIN. INQUIRE WORK AT OPENMOTION.COM</div>
+    </div>
+  </section>
+
+  <!-- S7 · 5.4–7.2 · I'M ADDICTED TO MY FASHION (Bellingham 6.0s) -->
+  <section class="clip paper" id="s7" data-start="5.4" data-duration="1.9" data-track-index="6">
+    <div class="zoom">
+      <div class="im">I'M</div>
+      <div class="addicted">ADDICTED</div>
+      <img class="figure bw multiply" src="assets/balotelli-07.jpg" alt="Balotelli full body">
+      <div class="tag">MARIO</div>
+      <svg class="swoosh" viewBox="0 0 340 340"><path d="M40 20 C 160 60, 300 140, 300 320" fill="none" stroke="#F5F3EF" stroke-width="22" stroke-linecap="round"/></svg>
+      <div class="tomypill"><span class="t">TO MY</span><img class="bw" src="assets/balotelli-03.jpg" alt="Balotelli face close-up"></div>
+      <div class="credit">OPENMOTION</div>
+    </div>
+  </section>
+
+  <!-- S8 · 7.2–8.6 · Seated FASHION ×3 (Bellingham 7.5–8.0s) -->
+  <section class="clip paper" id="s8" data-start="7.2" data-duration="1.5" data-track-index="7">
+    <div class="zoom">
+      <div class="label">FASHION<small>MARIO BALOTELLI</small></div>
+      <div class="gridlines"></div>
+      <div class="stack"><div class="a">FASHION</div><div class="b">FASHION</div><div class="c">FASHION</div></div>
+      <img class="figure bw multiply" src="assets/balotelli-02.jpg" alt="Balotelli sitting on stairs">
+      <div class="rail">
+        <div class="n45">45</div><div class="vname">MARIO BALOTELLI</div>
+        <img class="bw" src="assets/balotelli-05.jpg" alt="Balotelli white hoodie">
+        <img class="bw" src="assets/balotelli-06.jpg" alt="Balotelli white tee">
+        <div class="vword">FASHION</div>
+        <div class="made">MADE<br>BY<br>OPENMOTION</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9 · 8.6–9.5 · Outro triptych (Bellingham 9.0s) -->
+  <section class="clip" id="s9" data-start="8.6" data-duration="0.9" data-track-index="8">
+    <div class="zoom">
+      <div class="band b1"><img class="bw" src="assets/balotelli-03.jpg" alt="Balotelli portrait"></div>
+      <div class="band b2"><img class="bw" src="assets/balotelli-05.jpg" alt="Balotelli hoodie close-up"></div>
+      <div class="band b3"><img class="bw" src="assets/balotelli-01.jpg" alt="Balotelli street back"></div>
+      <div class="serif d1">DISCIPLINE</div><div class="serif d2">AMBITION</div>
+      <div class="n45">45</div>
+      <div class="clubs">INTER<br>MAN CITY<br>ITALY<br>STRIKER<br>NUMBER 45</div>
+      <div class="words">PASSION<br>TALENT<br>DISCIPLINE<br>AMBITION<br>FOREVER</div>
+      <div class="madeby"><span class="r">MADE</span><br>BY<br><span class="r">OPENMOTION</span><br>MARIO</div>
+      <div class="fashionout">FASHION</div>
+      <div class="scriptname script">Mario Balotelli</div>
+      <div class="foot">FOOTBALL<br>FASHION<br>NUMBER 45</div>
+      <div class="barcode"></div>
+      <div class="plus" style="left:90px;top:60px">+</div>
+      <div class="plus" style="right:90px;top:380px">+</div>
+    </div>
+  </section>
+
+  <!--
+    MUSIC (optional): add your own track file as assets/track.m4a, then
+    uncomment the line below. Do not redistribute the reference song —
+    add "Fashion" by Britney Manson in TikTok/CapCut when posting.
+  <audio class="clip" data-start="0" data-duration="9.5" data-track-index="9" src="assets/track.m4a"></audio>
+  -->
+
+  <div id="previewbar"><button id="playbtn">▶ Play</button><span>Balotelli #45 — FASHION · 9.5s · 1440×1080</span></div>
+</main>
+
+<script>
+  // One GSAP timeline drives all intra-scene motion (slow zooms, slides,
+  // starburst spins). HyperFrames seeks this timeline; clip visibility is
+  // handled by data-start / data-duration on each .clip above.
+  const tl = gsap.timeline({ paused: true });
+
+  function sceneIn(sel, at, dur) {
+    tl.fromTo(sel + ' .zoom', { scale: 1.06, x: 50, opacity: 0 },
+      { scale: 1.0, x: 0, opacity: 1, duration: 0.28, ease: 'power2.out' }, at);
+    tl.to(sel + ' .zoom', { scale: 1.07, x: -24, duration: dur - 0.28, ease: 'none' }, at + 0.28);
+  }
+  sceneIn('#s1', 0, 0.9);
+  sceneIn('#s2', 0.8, 1.5);
+  sceneIn('#s3', 2.2, 0.7);
+  sceneIn('#s4', 2.8, 0.7);
+  sceneIn('#s5', 3.4, 0.9);
+  sceneIn('#s6', 4.2, 1.3);
+  sceneIn('#s7', 5.4, 1.9);
+  sceneIn('#s8', 7.2, 1.5);
+  sceneIn('#s9', 8.6, 0.9);
+
+  // Starbursts slowly rotate; hero photo breathes; mega type settles.
+  tl.to('#s2 .star1, #s2 .star2', { rotation: 40, duration: 9.5, ease: 'none' }, 0);
+  tl.to('#s2 .hero', { scale: 1.05, duration: 1.5, ease: 'none' }, 0.8);
+  tl.fromTo('#s4 .mega', { scaleY: 1.15 }, { scaleY: 1.45, duration: 0.7, ease: 'power2.out' }, 2.8);
+  tl.fromTo('#s7 .addicted', { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 5.4);
+  tl.fromTo('#s8 .figure', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power2.out' }, 7.2);
+  tl.to('#s9 .band img', { scale: 1.08, duration: 0.9, ease: 'none' }, 8.6);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines['balotelli-fashion-45'] = tl;
+
+  // Standalone browser preview: autoplay + replay button when opened
+  // directly (top-level window). Inside Studio's iframe the runtime seeks.
+  if (window.top === window) {
+    document.body.classList.add('standalone');
+    tl.play(0);
+    document.getElementById('playbtn').addEventListener('click', () => tl.restart());
+  }
+</script>
+</body>
+</html>

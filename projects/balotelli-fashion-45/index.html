@@ -193,9 +193,9 @@
   #previewbar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:none;gap:10px;align-items:center;background:rgba(13,13,13,.85);color:#fff;padding:10px 16px;border-radius:999px;font:600 15px var(--oswald)}
   #previewbar button{background:var(--red-bright);color:#fff;border:0;border-radius:999px;padding:8px 20px;font:700 15px var(--oswald);cursor:pointer}
   body.standalone #previewbar{display:flex}
-  /* standalone preview: only the active scene is visible (Studio runtime does this inside its iframe) */
-  body.standalone .clip{visibility:hidden}
-  body.standalone .clip.active{visibility:visible;z-index:2}
+  /* only the active scene is visible */
+  .clip{visibility:hidden}
+  .clip.active{visibility:visible;z-index:2}
 </style>
 </head>
 <body>
@@ -397,10 +397,11 @@
 
   // Standalone browser preview: autoplay + replay button when opened
   // directly (top-level window). Inside Studio's iframe the runtime seeks.
-  if (window.top === window) {
+  // Playback: sync scene visibility to the GSAP timeline and autoplay.
+  // (Inside OpenMotion Studio the runtime registers window.__timelines
+  // and seeks instead — harmless here, the sync logic is identical.)
+  {
     document.body.classList.add('standalone');
-    // Show only the scene active at tl.time() — this replaces the
-    // clip-visibility handling the HyperFrames runtime provides in Studio.
     const clips = [...document.querySelectorAll('section.clip[data-start]')].map(el => {
       const start = parseFloat(el.dataset.start);
       const end = start + parseFloat(el.dataset.duration);

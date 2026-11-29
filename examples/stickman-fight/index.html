@@ -71,6 +71,7 @@
    ============================================================ */
 const cvs = document.getElementById('film');
 const ctx = cvs.getContext('2d');
+let mode = 'live';          // 'live' (canvas) | 'video' (rendered MP4)
 const W = 1280, H = 720, GROUND = 578, BAR = 84, DUR = 60;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -321,7 +322,7 @@ function camera(t){
   tx = lerp(mid,tx,who==='both'?.10:.22);
   if(t>=21.4&&t<23.6) tx-=26;
   const z=SIZE_ZOOM[size]+boost;
-  return {x:tx, y:452+dy, z};
+  return {x:tx, y:452+dy, z, sx:0, sy:0};
 }
 
 /* ============================================================
@@ -333,7 +334,9 @@ bgCanvas.width=BGW; bgCanvas.height=BGH;
 const bgx=bgCanvas.getContext('2d');
 
 function px(x){return x-BGX0;} function py(y){return y-BGY0;}
-function grd(g,x0,y0,x1,y1,stops){const G=g.createLinearGradient(x0,y0,x1,y1);stops.forEach(([o,c])=>G.addColorStop(o,c));return G;}
+function grd(g,x0,y0,x1,y1,stops){const G=g.createLinearGradient(x0,y0,x1,y1);
+  for(const [o,c] of stops){ if(c!=null) G.addColorStop(o,c); }
+  return G;}
 
 function buildBG(){
   const g=bgx;
@@ -341,8 +344,9 @@ function buildBG(){
   g.fillStyle=grd(g,0,0,0,720,[[0,'#070916'],[.55,'#161126'],[1,'#241322']]);
   g.fillRect(0,0,BGW,BGH);
   // haze blobs
-  const haze=(x,y,w,h,col)=>{const G=g.createRadialGradient(px(x),py(y),0,px(x),py(y),w);
-    G.addColorStop(0,col);G.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=G;g.fillRect(px(x)-w,py(y)-w,w*2,w*2);};
+  const haze=(cx,cy,w,col)=>{const G=g.createRadialGradient(px(cx),py(cy),0,px(cx),py(cy),w);
+    G.addColorStop(0,col);G.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=G;
+    g.fillRect(px(cx)-w,py(cy)-w,w*2,w*2);};
   haze(620,330,520,'rgba(96,64,150,0.20)');
   haze(240,420,340,'rgba(255,90,150,0.14)');
   haze(1150,430,340,'rgba(60,170,255,0.16)');
@@ -471,9 +475,9 @@ function buildBG(){
   g.fillStyle=bg2;g.beginPath();g.arc(px(1064),py(302),60,0,7);g.fill();
 
   // coloured light pools
-  function pool(x,y,w,h,col){const G=g.createRadialGradient(px(x),py(y),0,px(x),py(y),w);
+  function pool(cx,cy,w,h,col){const G=g.createRadialGradient(px(cx),py(cy),0,px(cx),py(cy),w);
     G.addColorStop(0,col);G.addColorStop(1,'rgba(0,0,0,0)');
-    g.fillStyle=G;g.beginPath();g.ellipse(px(x),py(y),w,h*0.42,0,0,7);g.fill();}
+    g.fillStyle=G;g.beginPath();g.ellipse(px(cx),py(cy),w,h*0.42,0,0,7);g.fill();}
   pool(1010,640,260,90,'rgba(255,170,96,0.20)');
   pool(232,640,180,70,'rgba(255,46,136,0.13)');
   pool(1030,620,180,60,'rgba(62,240,255,0.07)');
@@ -839,32 +843,53 @@ let playing=false, t0=0, offset=0, raf=0;
 
 function fmt(v){v=Math.max(0,Math.min(DUR,v));return String(Math.floor(v/60)).padStart(2,'0')+':'+String(Math.floor(v%60)).padStart(2,'0');}
 function tick(now){
-  if(!playing)return;
-  const t=offset+(now-t0)/1000;
-  if(t>=DUR){ offset=DUR; playing=false; playBtn.textContent='Replay'; renderAt(DUR); return; }
+  if(!playing) return;
+  const t=offset+(now-t0)/1000;   // offset = position at t0
+  if(t>=DUR){
+    offset=DUR; playing=false;
+    playBtn.textContent='Replay';
+    renderAt(DUR);
+    return;
+  }
   renderAt(t);
   raf=requestAnimationFrame(tick);
 }
 function renderAt(t){ frame(t); clock.textContent=fmt(t)+' / 01:00'; prog.style.width=(t/DUR*100)+'%'; }
 function play(){
-  if(typeof mode!=='undefined' && mode==='video'){
-    player.play().catch(()=>{}); playBtn.textContent='Pause'; return;
+  if(mode==='video'){
+    player.play().catch(()=>{});
+    playBtn.textContent='Pause';
+    return;
   }
   if(offset>=DUR) offset=0;
-  playing=true; playBtn.textContent='Pause';
-  t0=performance.now()-(offset*1000);
-  cancelAnimationFrame(raf); raf=requestAnimationFrame(tick);
+  playing=true;
+  playBtn.textContent='Pause';
+  t0=performance.now();          // offset is the position AT t0
+  cancelAnimationFrame(raf);
+  raf=requestAnimationFrame(tick);
 }
 function pause(){
-  playing=false; playBtn.textContent='Play'; cancelAnimationFrame(raf);
-  if(typeof player!=='undefined') player.pause();
+  // commit where we are exactly once, so resume continues from here
+  if(playing) offset=Math.min(DUR, offset+(performance.now()-t0)/1000);
+  playing=false;
+  playBtn.textContent='Play';
+  cancelAnimationFrame(raf);
+  if(player) player.pause();
 }
-function toggle(){ (playing || (typeof mode!=='undefined' && mode==='video' && !player.paused)) ? pause() : play(); }
+function isRunning(){
+  return mode==='video' ? !player.paused : playing;
+}
+function toggle(){ isRunning() ? pause() : play(); }
 playBtn.addEventListener('click',toggle);
 restartBtn.addEventListener('click',()=>{
-  if(typeof mode!=='undefined' && mode==='video'){ player.currentTime=0; player.play().catch(()=>{}); return; }
-  offset=0; renderAt(0);
-  if(playing){ t0=performance.now(); } else { play(); }
+  if(mode==='video'){ player.currentTime=0; player.play().catch(()=>{}); playBtn.textContent='Pause'; return; }
+  const wasPlaying = playing;
+  playing=false;
+  cancelAnimationFrame(raf);      // stop the old loop before rewinding
+  offset=0;
+  renderAt(0);
+  if(wasPlaying) play();          // keep rolling if it was rolling
+  else playBtn.textContent='Play';
 });
 addEventListener('keydown',e=>{
   if(e.code==='Space'){e.preventDefault();toggle();}
@@ -874,7 +899,7 @@ addEventListener('keydown',e=>{
 document.querySelector('.bar').addEventListener('click',e=>{
   const r=e.currentTarget.getBoundingClientRect();
   const t=clamp((e.clientX-r.left)/r.width)*DUR;
-  if(typeof mode!=='undefined' && mode==='video'){ player.currentTime=t; return; }
+  if(mode==='video'){ player.currentTime=t; return; }
   offset=t; renderAt(offset);
   if(playing) t0=performance.now()-(offset*1000);
 });
@@ -886,7 +911,6 @@ const player=document.getElementById('player');
 const film=document.getElementById('film');
 const modeLive=document.getElementById('mode-live');
 const modeVideo=document.getElementById('mode-video');
-let mode='live';
 
 function setMode(next){
   mode=next;
@@ -916,8 +940,11 @@ player.addEventListener('error',()=>{
   setMode('live');
 });
 
-renderAt(reduceMotion?6.4:0);
-if(!reduceMotion) play();
+// Start paused on a strong frame and let the user press Play.  (Autoplay made
+// the first click *pause* the film, which looks like a broken button.)
+offset = reduceMotion ? 6.4 : 8.6;
+renderAt(offset);
+playBtn.textContent = 'Play';
 </script>
 </body>
 </html>
